@@ -48,7 +48,7 @@
   <rect x="440" y="256" width="320" height="44" rx="10" fill="#4f46e5"/>
   <text x="600" y="285" text-anchor="middle" font-size="18" font-weight="bold" fill="#fff">app01.mora.arali.test</text>
   <text x="456" y="326" font-size="13" font-weight="bold" fill="#3730a3">Servicios · cliente del directorio</text>
-  <text x="456" y="348" font-size="12" fill="#1f2937">Ubuntu Server 24.04 · 2 GB RAM</text>
+  <text x="456" y="348" font-size="12" fill="#1f2937">Ubuntu Server 24.04 · 4 GB RAM · 1 vCPU</text>
   <text x="456" y="374" font-size="12" fill="#1f2937">Cliente IPA (SSSD) con carpeta personal</text>
   <text x="456" y="392" font-size="12" fill="#1f2937">Proxy web Squid 3128 (R8)</text>
   <text x="456" y="410" font-size="12" fill="#1f2937">Carpetas /srv/arali por SFTP (R7)</text>
@@ -62,7 +62,7 @@
   <rect x="820" y="256" width="320" height="44" rx="10" fill="#db2777"/>
   <text x="980" y="285" text-anchor="middle" font-size="18" font-weight="bold" fill="#fff">pc01.mora.arali.test</text>
   <text x="836" y="326" font-size="13" font-weight="bold" fill="#9d174d">Estación de trabajo · cliente</text>
-  <text x="836" y="348" font-size="12" fill="#1f2937">Ubuntu Server 24.04 · 1.5 GB RAM</text>
+  <text x="836" y="348" font-size="12" fill="#1f2937">Ubuntu Server 24.04 · 2 GB RAM · 1 vCPU</text>
   <text x="836" y="374" font-size="12" fill="#1f2937">Cliente IPA (SSSD) con carpeta personal</text>
   <text x="836" y="392" font-size="12" fill="#1f2937">Sin salida directa a internet:</text>
   <text x="836" y="410" font-size="12" fill="#1f2937">navega solo por app01:3128</text>

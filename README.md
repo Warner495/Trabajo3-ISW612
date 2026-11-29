@@ -9,9 +9,9 @@ UTN San Carlos · Prof. Marcos Castro · Warner Mora y Deiner Brenes
 
 | VM | Sistema | Red interna | Solo anfitrión | Función |
 |---|---|---|---|---|
-| dir01.mora.arali.test | Rocky Linux 9 | 192.168.50.10 | 192.168.56.10 | Servidor FreeIPA |
-| app01.mora.arali.test | Ubuntu Server 24.04 | 192.168.50.20 | 192.168.56.20 | Proxy, SFTP, panel web. Cliente IPA |
-| pc01.mora.arali.test | Ubuntu Server 24.04 | 192.168.50.30 | — | Estación de trabajo. Cliente IPA |
+| dir01.mora.arali.test | Rocky Linux 9 (4 GB, 2 CPU) | 192.168.50.10 | 192.168.56.10 | Servidor FreeIPA |
+| app01.mora.arali.test | Ubuntu Server 24.04 (4 GB, 1 CPU) | 192.168.50.20 | 192.168.56.20 | Proxy, SFTP, panel web. Cliente IPA |
+| pc01.mora.arali.test | Ubuntu Server 24.04 (2 GB, 1 CPU) | 192.168.50.30 | — | Estación de trabajo. Cliente IPA |
 
 ## Estructura
 
