@@ -1,0 +1,10 @@
+# Nunca subir secretos
+*.key
+*.keytab
+*.p12
+*.pfx
+*_pw.txt
+*.secret
+.env
+# Registros de ejecución locales
+carga/carga_*.log

@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" font-family="DejaVu Sans, Arial, sans-serif">
+  <rect width="1200" height="800" fill="#ffffff"/>
+  <text x="600" y="38" text-anchor="middle" font-size="22" font-weight="bold" fill="#1f2937">Aralí Logística · Directorio centralizado (Ruta B: FreeIPA)</text>
+  <text x="600" y="64" text-anchor="middle" font-size="15" fill="#4b5563">Dominio mora.arali.test · Reino Kerberos MORA.ARALI.TEST · Warner Mora y Deiner Brenes · ISW-612</text>
+
+  <!-- anfitrión -->
+  <rect x="20" y="84" width="1160" height="696" rx="14" fill="#f9fafb" stroke="#9ca3af" stroke-dasharray="8 5"/>
+  <text x="38" y="108" font-size="14" font-weight="bold" fill="#6b7280">Equipo anfitrión · Windows + VirtualBox (24 GB RAM)</text>
+
+  <!-- internet y administración -->
+  <rect x="60" y="124" width="300" height="56" rx="28" fill="#eff6ff" stroke="#3b82f6"/>
+  <text x="210" y="148" text-anchor="middle" font-size="15" font-weight="bold" fill="#1e40af">Internet</text>
+  <text x="210" y="168" text-anchor="middle" font-size="12" fill="#1e40af">vía NAT de VirtualBox (adaptador 1)</text>
+
+  <rect x="760" y="124" width="380" height="56" rx="8" fill="#fef3c7" stroke="#d97706"/>
+  <text x="950" y="148" text-anchor="middle" font-size="15" font-weight="bold" fill="#92400e">Administración desde Windows</text>
+  <text x="950" y="168" text-anchor="middle" font-size="12" fill="#92400e">navegador (consola IPA, panel) · SSH por puertos reenviados</text>
+
+  <!-- bus solo anfitrión -->
+  <line x1="200" y1="222" x2="1100" y2="222" stroke="#d97706" stroke-width="4"/>
+  <line x1="950" y1="180" x2="950" y2="222" stroke="#d97706" stroke-width="3"/>
+  <text x="640" y="214" text-anchor="middle" font-size="13" font-weight="bold" fill="#92400e">Solo anfitrión 192.168.56.0/24 (adaptador 3, solo administración)</text>
+
+  <!-- NAT -->
+  <path d="M 120 180 L 120 250" stroke="#3b82f6" stroke-width="3" stroke-dasharray="7 5"/>
+  <path d="M 300 180 L 300 196 L 470 196 L 470 250" fill="none" stroke="#3b82f6" stroke-width="3" stroke-dasharray="7 5"/>
+  <text x="130" y="244" font-size="11" fill="#1e40af">NAT · SSH 2210→22</text>
+  <text x="480" y="244" font-size="11" fill="#1e40af">NAT · SSH 2220→22</text>
+
+  <!-- dir01 -->
+  <line x1="300" y1="222" x2="300" y2="256" stroke="#d97706" stroke-width="3"/>
+  <rect x="60" y="256" width="320" height="300" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+  <rect x="60" y="256" width="320" height="44" rx="10" fill="#059669"/>
+  <text x="220" y="285" text-anchor="middle" font-size="18" font-weight="bold" fill="#fff">dir01.mora.arali.test</text>
+  <text x="76" y="326" font-size="13" font-weight="bold" fill="#065f46">Servidor de directorio</text>
+  <text x="76" y="348" font-size="12" fill="#1f2937">Rocky Linux 9 · 4 GB RAM · 2 vCPU</text>
+  <text x="76" y="374" font-size="12" fill="#1f2937">FreeIPA: LDAP 389/636, Kerberos 88/464,</text>
+  <text x="76" y="392" font-size="12" fill="#1f2937">CA propia (Dogtag), HTTPS 443, NTP 123</text>
+  <text x="76" y="418" font-size="12" fill="#1f2937">Usuarios, grupos, contraseñas,</text>
+  <text x="76" y="436" font-size="12" fill="#1f2937">HBAC (acceso) y sudo centralizados</text>
+  <text x="76" y="470" font-size="12" font-family="DejaVu Sans Mono, monospace" fill="#065f46">enp0s3 NAT     10.0.2.15</text>
+  <text x="76" y="490" font-size="12" font-family="DejaVu Sans Mono, monospace" fill="#065f46">enp0s8 interna 192.168.50.10</text>
+  <text x="76" y="510" font-size="12" font-family="DejaVu Sans Mono, monospace" fill="#065f46">enp0s9 admin   192.168.56.10</text>
+
+  <!-- app01 -->
+  <line x1="660" y1="222" x2="660" y2="256" stroke="#d97706" stroke-width="3"/>
+  <rect x="440" y="256" width="320" height="300" rx="10" fill="#eef2ff" stroke="#4f46e5" stroke-width="2"/>
+  <rect x="440" y="256" width="320" height="44" rx="10" fill="#4f46e5"/>
+  <text x="600" y="285" text-anchor="middle" font-size="18" font-weight="bold" fill="#fff">app01.mora.arali.test</text>
+  <text x="456" y="326" font-size="13" font-weight="bold" fill="#3730a3">Servicios · cliente del directorio</text>
+  <text x="456" y="348" font-size="12" fill="#1f2937">Ubuntu Server 24.04 · 2 GB RAM</text>
+  <text x="456" y="374" font-size="12" fill="#1f2937">Cliente IPA (SSSD) con carpeta personal</text>
+  <text x="456" y="392" font-size="12" fill="#1f2937">Proxy web Squid 3128 (R8)</text>
+  <text x="456" y="410" font-size="12" fill="#1f2937">Carpetas /srv/arali por SFTP (R7)</text>
+  <text x="456" y="428" font-size="12" fill="#1f2937">Panel web HTTPS 443 (R10)</text>
+  <text x="456" y="470" font-size="12" font-family="DejaVu Sans Mono, monospace" fill="#3730a3">enp0s3 NAT     10.0.2.15</text>
+  <text x="456" y="490" font-size="12" font-family="DejaVu Sans Mono, monospace" fill="#3730a3">enp0s8 interna 192.168.50.20</text>
+  <text x="456" y="510" font-size="12" font-family="DejaVu Sans Mono, monospace" fill="#3730a3">enp0s9 admin   192.168.56.20</text>
+
+  <!-- pc01 -->
+  <rect x="820" y="256" width="320" height="300" rx="10" fill="#fdf2f8" stroke="#db2777" stroke-width="2"/>
+  <rect x="820" y="256" width="320" height="44" rx="10" fill="#db2777"/>
+  <text x="980" y="285" text-anchor="middle" font-size="18" font-weight="bold" fill="#fff">pc01.mora.arali.test</text>
+  <text x="836" y="326" font-size="13" font-weight="bold" fill="#9d174d">Estación de trabajo · cliente</text>
+  <text x="836" y="348" font-size="12" fill="#1f2937">Ubuntu Server 24.04 · 1.5 GB RAM</text>
+  <text x="836" y="374" font-size="12" fill="#1f2937">Cliente IPA (SSSD) con carpeta personal</text>
+  <text x="836" y="392" font-size="12" fill="#1f2937">Sin salida directa a internet:</text>
+  <text x="836" y="410" font-size="12" fill="#1f2937">navega solo por app01:3128</text>
+  <text x="836" y="428" font-size="12" fill="#1f2937">Hora sincronizada con dir01</text>
+  <text x="836" y="490" font-size="12" font-family="DejaVu Sans Mono, monospace" fill="#9d174d">enp0s8 interna 192.168.50.30</text>
+  <text x="836" y="510" font-size="12" font-family="DejaVu Sans Mono, monospace" fill="#9d174d">(NAT solo durante la instalación)</text>
+
+  <!-- red interna -->
+  <line x1="220" y1="556" x2="220" y2="610" stroke="#059669" stroke-width="4"/>
+  <line x1="600" y1="556" x2="600" y2="610" stroke="#059669" stroke-width="4"/>
+  <line x1="980" y1="556" x2="980" y2="610" stroke="#059669" stroke-width="4"/>
+  <line x1="120" y1="610" x2="1080" y2="610" stroke="#059669" stroke-width="6"/>
+  <text x="600" y="640" text-anchor="middle" font-size="15" font-weight="bold" fill="#065f46">Red interna "arali-net" 192.168.50.0/24 (adaptador 2) · tráfico LDAP/Kerberos cifrado</text>
+
+  <!-- leyenda -->
+  <text x="60" y="690" font-size="13" font-weight="bold" fill="#374151">Leyenda</text>
+  <line x1="60" y1="712" x2="110" y2="712" stroke="#059669" stroke-width="5"/><text x="120" y="716" font-size="12" fill="#374151">Red interna (servicios del directorio y proxy)</text>
+  <line x1="460" y1="712" x2="510" y2="712" stroke="#d97706" stroke-width="4"/><text x="520" y="716" font-size="12" fill="#374151">Solo anfitrión (administración)</text>
+  <line x1="780" y1="712" x2="830" y2="712" stroke="#3b82f6" stroke-width="3" stroke-dasharray="7 5"/><text x="840" y="716" font-size="12" fill="#374151">NAT hacia internet</text>
+  <text x="60" y="748" font-size="12" fill="#6b7280">Nombres resueltos con /etc/hosts en las tres VM · cuenta local de emergencia en cada VM · instantánea antes de cada cambio grande</text>
+</svg>
