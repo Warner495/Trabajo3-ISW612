@@ -14,7 +14,7 @@ t(){ # t usuario "comando sftp" ...  -> PERMITIDO o DENEGADO
   local u=$1; shift
   echo "escrito por $u $(date '+%F %T')" > /tmp/arch_$u.txt
   printf '%s\n' "$@" > /tmp/lote_$u
-  printf '[%-15s] %-45s' "$u" "$*"
+  printf '[%-15s] %-58s ' "$u" "$*"
   if KRB5CCNAME=FILE:/tmp/kc_$u sftp -q -P 2222 -b /tmp/lote_$u \
        -o PreferredAuthentications=gssapi-with-mic -o StrictHostKeyChecking=accept-new "$u@$APP" >/tmp/sal_$u 2>&1
   then echo "PERMITIDO"; else echo "DENEGADO"; fi

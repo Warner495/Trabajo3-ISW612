@@ -66,9 +66,9 @@ Pide la clave de cada persona una vez (6 claves). Todo el bloque de cumplimiento
 
 Comprobar que HBAC vio el servicio correcto (en app01):
 ```bash
-sudo journalctl --since "-10 min" --no-pager | grep -E "pam_sss\(sshd-sftp" | tail -n 4
+sudo journalctl --since "-15 min" --no-pager | grep -E "sshd-sftp\[[0-9]+\]: Accepted|pam_sss\(sshd:account\)" | tail -n 8
 ```
-Debe decir `pam_sss(sshd-sftp:...)`. Si dijera `pam_sss(sshd:...)`, avisen: el servicio PAM no tomó el nombre y se cambia de plan.
+SSSD solo registra los rechazos. Deben verse los `sshd-sftp[...]: Accepted` de jose y pablo (puerto 2222) junto al `pam_sss(sshd:account): Access denied` de jose en el puerto 22: misma persona, distinto servicio HBAC.
 📸 **21_R7_registro_sshd_sftp**
 
 ## 4. Proxy (app01)

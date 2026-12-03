@@ -6,10 +6,12 @@ set -euo pipefail
 AQUI=$(dirname "$(readlink -f "$0")")
 R=/srv/arali
 
+echo "==> Paquetes: acl (setfacl) y sssd-tools (sss_cache)"
+apt-get install -y acl sssd-tools >/dev/null
+
 echo "==> Los grupos se resuelven desde el directorio (SSSD)"
 sss_cache -E
 for g in ventas finanzas ti externos empleados; do getent group "$g" >/dev/null || { echo "Falta el grupo $g en el directorio"; exit 1; }; done
-apt-get install -y acl >/dev/null
 
 echo "==> Carpetas: setgid (2) para que todo herede el grupo del departamento"
 install -d -m 0755 -o root -g root $R

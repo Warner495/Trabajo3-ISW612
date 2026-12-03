@@ -6,8 +6,9 @@ unset http_proxy https_proxy HTTP_PROXY HTTPS_PROXY
 
 p(){ # p "descripción" usuario|- url
   local cred=(); [[ $2 != - ]] && cred=(--proxy-user "$2")
-  printf '%-42s ' "$1"
+  [[ $2 != - ]] && echo "   (clave de $2)"
   r=$(curl -s -o /dev/null -w '%{http_connect} %{http_code}' --max-time 15 -x "$PROXY" "${cred[@]}" "$3")
+  printf '%-42s ' "$1"
   case $r in
     407*) echo "DENEGADA (el proxy pide usuario y clave)";;
     403*) echo "BLOQUEADA (403 del proxy)";;
