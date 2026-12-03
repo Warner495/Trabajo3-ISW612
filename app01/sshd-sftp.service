@@ -1,0 +1,14 @@
+[Unit]
+Description=SFTP de las carpetas de Arali (puerto 2222, servicio PAM sshd-sftp)
+After=network-online.target sssd.service
+Wants=network-online.target
+
+[Service]
+ExecStartPre=/usr/bin/install -d -m 0755 /run/sshd
+ExecStartPre=/usr/sbin/sshd-sftp -t -f /etc/ssh/sshd_sftp_config
+ExecStart=/usr/sbin/sshd-sftp -D -f /etc/ssh/sshd_sftp_config
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,14 @@
+# Redes sociales y video bloqueados para Ventas y Finanzas (el punto inicial incluye subdominios)
+.facebook.com
+.instagram.com
+.tiktok.com
+.x.com
+.twitter.com
+.youtube.com
+.netflix.com
+.twitch.tv
+.reddit.com
+.snapchat.com
+.pinterest.com
+.vimeo.com
+.dailymotion.com
