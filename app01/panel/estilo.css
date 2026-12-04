@@ -1,0 +1,24 @@
+/* Trabajo 3 ISW-612 · R10 · Panel de Aralí */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; background: #f3f5f7; color: #1f2937; }
+header { background: #065f46; color: #fff; padding: 12px 24px; display: flex; justify-content: space-between; align-items: center; }
+header a { color: #d1fae5; }
+.sesion { font-size: 14px; }
+main { max-width: 1100px; margin: 24px auto; padding: 0 16px; }
+.tarjeta { background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; padding: 20px 24px; margin-bottom: 20px; }
+.angosta { max-width: 420px; margin: 40px auto; }
+h1 { font-size: 22px; margin-top: 0; }
+h2 { font-size: 18px; margin-top: 0; }
+label { display: block; margin: 12px 0; font-size: 14px; }
+input, select { display: block; width: 100%; padding: 8px; margin-top: 4px; border: 1px solid #cbd5e1; border-radius: 6px; font: inherit; }
+.fila { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.fila input, .fila select { width: auto; margin: 0; }
+button { background: #059669; color: #fff; border: 0; border-radius: 6px; padding: 9px 16px; font: inherit; cursor: pointer; }
+button.chico { padding: 5px 10px; font-size: 13px; }
+button.peligro { background: #b91c1c; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { text-align: left; padding: 8px; border-bottom: 1px solid #e5e7eb; vertical-align: middle; }
+tr.inactivo td { color: #9ca3af; }
+.aviso { background: #fef2f2; color: #991b1b; padding: 10px 12px; border-radius: 6px; }
+.bien { background: #ecfdf5; color: #065f46; padding: 10px 12px; border-radius: 6px; }
+.nota { font-size: 13px; color: #6b7280; }
