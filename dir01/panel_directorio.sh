@@ -21,9 +21,8 @@ run ipa user-mod svc-panel --setattr=krbPasswordExpiration=20991231235959Z
 
 echo "==> Privilegio con solo lo que el panel necesita"
 run ipa privilege-add "Panel Arali" --desc="Listar, crear, asignar a grupo y bloquear usuarios"
-PERMISOS=("System: Add Users" "System: Modify Group Membership" "System: Unlock User" "System: Change User password")
-# Los permisos que leen y escriben nsAccountLock (deshabilitar/habilitar) se buscan por atributo
-while IFS= read -r p; do PERMISOS+=("$p"); done < <(ipa permission-find --attrs=nsaccountlock --pkey-only | sed -n 's/^  Permission name: //p')
+# "Read UPG Definition": user_add lo lee para crear el grupo privado del usuario. "Unlock User" también escribe nsAccountLock: con él se deshabilita y habilita. La lectura ya la tiene todo autenticado.
+PERMISOS=("System: Add Users" "System: Read UPG Definition" "System: Modify Group Membership" "System: Unlock User" "System: Change User password")
 for p in "${PERMISOS[@]}"; do run ipa privilege-add-permission "Panel Arali" --permissions="$p"; done
 
 echo "==> Rol que une la cuenta con el privilegio"
@@ -32,7 +31,7 @@ run ipa role-add-privilege "Panel Arali" --privileges="Panel Arali"
 run ipa role-add-member "Panel Arali" --users=svc-panel
 
 echo "==> Servicio HTTP de app01 para su certificado (lo firma la CA de FreeIPA)"
-run ipa service-add HTTP/app01.$D
+run ipa service-add HTTP/app01.$D --force          # --force: no usamos DNS, app01 se resuelve por /etc/hosts
 
 echo "==> Resumen"
 ipa role-show "Panel Arali" | grep -E "Role name|Member users|Privileges"

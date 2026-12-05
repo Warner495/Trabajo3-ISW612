@@ -1,6 +1,7 @@
 <?php
 // Trabajo 3 ISW-612 · R10 · Funciones comunes del panel
 declare(strict_types=1);
+date_default_timezone_set('America/Costa_Rica');   // la bitácora con la hora local
 
 const IPA = 'https://dir01.mora.arali.test';
 const CA_IPA = '/etc/ipa/ca.crt';                       // CA propia de FreeIPA (R2)
