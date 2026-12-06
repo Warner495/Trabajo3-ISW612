@@ -10,7 +10,7 @@ Aralí pasa de cuentas locales en cada equipo (Taller 8) a un directorio único:
 ![Diagrama](docs/diagrama.png)
 
 | VM | Sistema | Red interna | Solo anfitrión | Función |
-|---|---|---|---|---|
+|---|---|---|---|
 | dir01.mora.arali.test | Rocky Linux 9 (4 GB, 2 CPU) | 192.168.50.10 | 192.168.56.10 | FreeIPA: 389 DS (LDAP), Kerberos, CA propia, API |
 | app01.mora.arali.test | Ubuntu Server 24.04 (4 GB, 1 CPU) | 192.168.50.20 | 192.168.56.20 | Carpetas (SFTP), proxy Squid, panel web. Cliente IPA |
 | pc01.mora.arali.test | Ubuntu Server 24.04 (2 GB, 1 CPU) | 192.168.50.30 | — | Estación de trabajo sin internet. Cliente IPA |
@@ -46,36 +46,53 @@ pc01/
   probar_proxy.sh             Prueba 7 (407 / 403 / 200 / sin conexión)
   probar_red.sh               Prueba de R9
 docs/
-  GUIA_AVANCE.md              Creación de las VM, instalación y carga (revisión de avance)
-  GUIA_R2_R4_R5_R6.md, GUIA_R7_R8.md, GUIA_R9.md, GUIA_R10.md   Paso a paso y pruebas de cada requisito
-  puertos.md                  Tabla de puertos por equipo (R9)
-  problemas_encontrados.md    Problemas, causa y solución
+  puertos.md                  Tabla de puertos por equipo y por qué se abre cada uno (R9)
   bitacora_ia.md              Bitácora de uso de IA
-  diagrama.svg|png            Diagrama de arquitectura
-  investigacion.docx          Investigación (partes 1 a 4)
+  diagrama.png                Diagrama de arquitectura
+  informe.docx                Informe (incluye problemas encontrados y pruebas); se entrega en PDF
+  investigacion.docx          Investigación (partes 1 a 4); va como anexo del informe
+evidencias/                   Todas las capturas; el informe usa las necesarias y las demás quedan aquí
 capturas/                     Archivos .pcap de la prueba 2
 ```
 
+## Preparar VirtualBox
+
+| VM | RAM | CPU | Disco | Adaptador 1 | Adaptador 2 | Adaptador 3 | Reenvío SSH |
+|---|---|---|---|---|---|---|---|
+| dir01 (Rocky Linux 9) | 4096 MB | 2 | 20 GB | NAT | Red interna `arali-net` | Solo anfitrión | 2210 → 22 |
+| app01 (Ubuntu Server 24.04) | 4096 MB | 1 | 20 GB | NAT | Red interna `arali-net` | Solo anfitrión | 2220 → 22 |
+| pc01 (Ubuntu Server 24.04) | 2048 MB | 1 | 15 GB | NAT (se quita al final) | Red interna `arali-net` | — | — |
+
+- La red solo anfitrión queda en `192.168.56.1/24`. Las VM usan IP fija, que ponen los scripts.
+- Se usa Rocky 9 y no 10: Rocky 10 exige un CPU x86-64-v3 que VirtualBox muchas veces no expone.
+- app01 con 1 CPU: con 2 se colgaba al arrancar en el equipo anfitrión (núcleos híbridos).
+- En cada VM se crea la cuenta local `localadmin` (administrador), que es la cuenta de emergencia. Ubuntu con OpenSSH server.
+- Si las interfaces no se llaman `enp0s3`, `enp0s8` y `enp0s9`, se indica al correr el script, por ejemplo `sudo IF_INT=enp0s9 ./script.sh`.
+
 ## Reproducir la instalación
 
-Se copia la carpeta del repositorio a cada VM (`scp -P 2210 -r trabajo3 localadmin@127.0.0.1:~` para dir01, 2220 para app01). Luego se ejecuta en este orden. El detalle de cada paso y sus pruebas está en la guía indicada.
+Se copia la carpeta del repositorio a cada VM (`scp -P 2210 -r trabajo3 localadmin@127.0.0.1:~` para dir01, 2220 para app01 y `scp -J localadmin@127.0.0.1:2220 ...` para pc01). Luego se ejecuta en este orden. Los scripts piden las contraseñas al ejecutarse.
 
-| # | VM | Comando | Requisito | Guía |
-|---|---|---|---|---|
-| 1 | dir01 | `sudo ./dir01/instalar_dir01.sh` | R1 | GUIA_AVANCE |
-| 2 | dir01 | `kinit admin && cd carga && ./carga_masiva.sh usuarios.csv` | R1 | GUIA_AVANCE |
-| 3 | app01 | `sudo ./clientes/unir_cliente.sh app01` | R3 | GUIA_AVANCE |
-| 4 | pc01 | `sudo ./clientes/unir_cliente.sh pc01` y después deshabilitar su adaptador NAT | R3 | GUIA_AVANCE |
-| 5 | dir01 | `./dir01/politicas.sh` (con tique de admin) | R4 R5 R6 | GUIA_R2_R4_R5_R6 |
-| 6 | dir01 | `sudo ./dir01/proteger_ldap.sh` | R2 | GUIA_R2_R4_R5_R6 |
-| 7 | dir01 | `./dir01/r7_r8_directorio.sh` | R7 R8 | GUIA_R7_R8 |
-| 8 | app01 | `sudo ./app01/carpetas.sh` y `sudo ./app01/proxy.sh` | R7 R8 | GUIA_R7_R8 |
-| 9 | las 3 | `sudo ./<vm>/firewall.sh` (dir01, luego app01, luego pc01) | R9 | GUIA_R9 |
-| 10 | dir01 | `./dir01/panel_directorio.sh` (con tique de admin) | R10 | GUIA_R10 |
-| 11 | app01 | `sudo ./app01/panel.sh` | R10 | GUIA_R10 |
-| 12 | las 3 | `./verificar.sh` (en dir01 con `kinit admin` antes) | Todos | Ver abajo |
+| # | VM | Comando | Requisito |
+|---|---|---|---|
+| 1 | dir01 | `sudo ./dir01/instalar_dir01.sh` | R1 |
+| 2 | dir01 | `kinit admin && cd carga && ./carga_masiva.sh usuarios.csv` | R1 |
+| 3 | app01 | `sudo ./clientes/unir_cliente.sh app01` | R3 |
+| 4 | pc01 | `sudo ./clientes/unir_cliente.sh pc01` y después deshabilitar su adaptador NAT | R3 |
+| 5 | dir01 | `./dir01/politicas.sh` (con tique de admin) | R4 R5 R6 |
+| 6 | dir01 | `sudo ./dir01/proteger_ldap.sh` | R2 |
+| 7 | dir01 | `./dir01/r7_r8_directorio.sh` | R7 R8 |
+| 8 | app01 | `sudo ./app01/carpetas.sh` y `sudo ./app01/proxy.sh` | R7 R8 |
+| 9 | las 3 | `sudo ./<vm>/firewall.sh` (dir01, luego app01, luego pc01) | R9 |
+| 10 | dir01 | `./dir01/panel_directorio.sh` (con tique de admin) | R10 |
+| 11 | app01 | `sudo ./app01/panel.sh` | R10 |
+| 12 | las 3 | `./verificar.sh` (en dir01 con `kinit admin` antes) | Todos |
 
 Los scripts se pueden volver a correr: lo que ya existe se deja como está.
+
+## Pruebas
+
+Los scripts de `pc01/` repiten en vivo las pruebas que más pasos tienen: `probar_carpetas.sh` (R7), `probar_proxy.sh` (prueba 7) y `probar_red.sh` (R9). Las diez pruebas de aceptación, con su evidencia, están en el informe.
 
 ## Requisitos y dónde se cumplen
 
