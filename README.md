@@ -114,8 +114,8 @@ Los scripts de `pc01/` repiten en vivo las pruebas que más pasos tienen: `proba
 | Requisito | Estado | Cómo |
 |---|---|---|
 | SSO con Kerberos | Hecho | `kinit` en pc01 y luego `ssh app01.mora.arali.test` entra sin pedir clave (GSSAPI). Con `ssh -K` el tique también se reenvía a app01 |
-| OTP para una cuenta de TI | Pendiente | `ipa user-mod <usuario> --user-auth-type=otp` y `ipa otptoken-add` con una app autenticadora |
-| 5 operaciones de consola repetidas con la CLI `ipa` | Pendiente | Las mismas operaciones del panel, hechas con `ipa user-add`, `group-add-member`, `user-disable`, `user-enable` y `user-unlock` |
+| OTP para una cuenta de TI | Hecho | diego.araya con `ipa otptoken-add` (TOTP en una app autenticadora) y `ipa user-mod --user-auth-type=otp`. Al iniciar sesión se escribe la clave seguida del código |
+| 5 operaciones de consola repetidas con la CLI `ipa` | Hecho | Las mismas operaciones del panel, hechas con `ipa user-add`, `group-add-member`, `user-disable`, `user-enable` y `user-unlock` |
 
 ## Verificación final
 
